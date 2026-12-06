@@ -1,0 +1,23 @@
+let active=false;
+function choice(message,{input=false,signal}={}){
+ if(active||signal?.aborted)return Promise.resolve(input?null:false);
+ active=true;
+ return new Promise(resolve=>{
+  const previous=document.activeElement,dialog=document.createElement('dialog');let settled=false;
+  const english=document.documentElement.lang==='en';
+  dialog.className='confirmation-dialog';dialog.setAttribute('aria-labelledby','confirmation-title');
+  dialog.innerHTML='<form method="dialog"><h2 id="confirmation-title"></h2><p data-confirm-message data-no-translate></p>'+(input?'<textarea data-confirm-input rows="3" maxlength="1000" required></textarea>':'')+'<div class="confirmation-actions"><button class="confirm-accept" value="confirm" type="submit"></button><button class="confirm-cancel" value="cancel" type="submit" formnovalidate autofocus></button></div></form>';
+  dialog.querySelector('h2').textContent=english?'Confirm action':'ยืนยันรายการ';
+  dialog.querySelector('[data-confirm-message]').textContent=String(message);
+  dialog.querySelector('.confirm-accept').textContent=english?'OK':'ตกลง';
+  dialog.querySelector('.confirm-cancel').textContent=english?'Cancel':'ยกเลิก';
+  if(input)dialog.querySelector('textarea').setAttribute('aria-label',String(message));
+  const cancel=()=>{dialog.returnValue='cancel';dialog.close();finish();};
+  const finish=()=>{if(settled)return;settled=true;active=false;signal?.removeEventListener('abort',cancel);window.removeEventListener('hashchange',cancel);const accepted=dialog.returnValue==='confirm'&&!signal?.aborted,value=input?dialog.querySelector('textarea').value:null;dialog.remove();if(previous?.isConnected)previous.focus();resolve(input?accepted?value:null:accepted);};
+  dialog.addEventListener('close',finish,{once:true});dialog.addEventListener('cancel',event=>{event.preventDefault();cancel();});
+  signal?.addEventListener('abort',cancel,{once:true});window.addEventListener('hashchange',cancel,{once:true});
+  document.body.append(dialog);dialog.showModal();
+ });
+}
+export const confirmDialog=(message,options)=>choice(message,options);
+export const promptDialog=(message,options)=>choice(message,{...options,input:true});

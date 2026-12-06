@@ -1,0 +1,6 @@
+export function receiveClock(data,now=Date.now()){
+ if(!Number.isFinite(data?.clockAt))return data;
+ const offset=now-data.clockAt;
+ const shift=s=>{if(!s)return;const time=Date.parse(s.updatedAt);if(Number.isFinite(time))s.updatedAt=new Date(time+offset).toISOString();if(s.animals)shift(s.animals);if(s.bosses)shift(s.bosses);};
+ shift(data.state);shift(data.live?.state);delete data.clockAt;return data;
+}

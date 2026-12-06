@@ -28,3 +28,42 @@ body{font-family:Manrope,"Noto Sans Thai",Tahoma,sans-serif}html[lang="th"] .eye
 .server-cases > div { padding-top: 14px; border-top: 1px solid var(--line); }
 .server-cases h4 { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
 .server-cases p { color: var(--ink); font-size: 15px; }
+.jt-jump, .jt-origin, .jt-samples a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.jt-features, .jt-systems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 24px;
+}
+.jt-features { margin: 22px 0 36px; }
+.jt-shot { display: block; border-radius: 10px; overflow: hidden; background: #161a21; }
+.jt-shot img { width: 100%; height: 100%; object-fit: contain; }
+.jt-feature .jt-shot { aspect-ratio: 16 / 9; }
+.jt-feature:first-child .jt-shot { background: #101411; }
+#game-server .jt-feature h4, #game-server .jt-guide h4, .jt-samples h4, .jt-heading {
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.45;
+  margin: 12px 0 8px;
+}
+.jt-feature p, .jt-guide p, .jt-systems dd { font-size: 15px; }
+.jt-guide { background: var(--paper); border-radius: 12px; padding: clamp(14px, 2.5vw, 28px); }
+.jt-guide p { max-width: 78ch; }
+.jt-guide-shots { display: grid; grid-template-columns: 1.4fr 1.2fr .65fr; gap: 14px; margin: 18px 0 14px; }
+.jt-guide-shots figure { margin: 0; }
+.jt-guide-shots .jt-shot { aspect-ratio: 1.9; }
+.jt-guide-shots figure:last-child .jt-shot { aspect-ratio: 1; }
+.jt-guide-shots figcaption { margin-top: 6px; color: var(--ink); font-size: 13px; }
+.jt-heading, .jt-samples { margin-top: 32px; }
+.jt-systems { margin: 12px 0 0; gap: 16px 24px; }
+.jt-systems dt { font-weight: 700; margin-bottom: 5px; }
+.jt-systems dd { margin: 0; }
+.jt-samples ul { padding: 0; list-style: none; margin: 0; }
+.jt-samples li { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; margin: 6px 0; font-size: 14px; }
+.jt-samples code { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .jt-features, .jt-systems, .jt-guide-shots { grid-template-columns: 1fr; }
+  .jt-guide-shots figure:last-child { max-width: 260px; }
+}

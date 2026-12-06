@@ -1,0 +1,10 @@
+// Minutes. Restart clock is Asia/Bangkok.
+export const WEATHER={enabled:true,warningMinutes:5,endWarningMinutes:1,durationMinutes:5,restMinutes:60,
+ normal:'Partly_Cloudy_Island',
+ presets:[
+  {id:'Rain_Light_Island',name:'Light rain'},
+  {id:'Rain_Island',name:'Rain'},
+  {id:'Cloudy_Island',name:'Cloudy skies'},
+  {id:'Overcast_Island',name:'Overcast skies'},
+  {id:'Foggy_Island',name:'Fog'}
+ ]};
