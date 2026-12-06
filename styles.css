@@ -8,3 +8,23 @@
 body{font-family:Manrope,"Noto Sans Thai",Tahoma,sans-serif}html[lang="th"] .eyebrow,html[lang="th"] .portrait-label,html[lang="th"] .brand small{letter-spacing:.5px}
 
 #menuToggle span{margin-left:6px}
+
+
+#game-server {
+  padding: clamp(20px, 4vw, 42px);
+  margin-bottom: 34px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+#game-server .eyebrow { margin-bottom: 8px; }
+#game-server h3 { font-size: clamp(25px, 4vw, 38px); }
+#game-server .server-intro { margin: 14px 0 24px; max-width: 78ch; }
+.server-cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px 28px;
+}
+.server-cases > div { padding-top: 14px; border-top: 1px solid var(--line); }
+.server-cases h4 { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
+.server-cases p { color: var(--ink); font-size: 15px; }
