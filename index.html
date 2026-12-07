@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ชวนากร นนทฤทธิ์ | PEEMIT Portfolio</title>
 <meta content="ผลงานของชวนากร นนทฤทธิ์ ด้าน IT Support การพัฒนาเว็บ ระบบเครือข่าย และมัลติมีเดีย พร้อมประสบการณ์ทำงานและ CV ภาษาไทยและอังกฤษ" name="description"/>
-<meta content="#ffffff" name="theme-color"/>
+<meta content="#fffefa" name="theme-color"/>
 <link href="https://peemxntr.github.io/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="PEEMIT Portfolio" property="og:site_name"/>
@@ -18,25 +18,26 @@
 <meta content="1111" property="og:image:width"/>
 <meta content="1416" property="og:image:height"/>
 <meta content="ชวนากร นนทฤทธิ์ ในชุดครุย" property="og:image:alt"/>
-<link href="images/favicon-48.png" rel="icon" type="image/png"/>
-<link href="site.webmanifest" rel="manifest"/>
+<link href="images/peemit.ico" rel="icon" sizes="16x16 32x32 48x48"/>
+<link href="images/peemit-192.png" rel="apple-touch-icon"/>
+<link href="site.webmanifest?v=2" rel="manifest"/>
 <script>
     try {
       if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
 <link href="fonts/fonts.css" rel="stylesheet"/>
-<link href="styles.css?v=2" rel="stylesheet"/>
-<link href="projects.css?v=2" rel="stylesheet"/>
+<link href="styles.css?v=3" rel="stylesheet"/>
+<link href="projects.css?v=3" rel="stylesheet"/>
 <script defer="" src="i18n.js"></script>
-<script defer="" src="script.js"></script>
-<script defer="" src="projects.js"></script>
+<script defer="" src="script.js?v=2"></script>
+<script defer="" src="projects.js?v=2"></script>
 </head>
 <body>
 <a class="skip" data-en="Skip to content" href="#main">ข้ามไปยังเนื้อหา</a>
 <header class="site-header">
 <nav aria-label="เมนูหลัก" class="nav-content wrap" data-en-aria-label="Main navigation">
-<a class="brand nav-brand" href="#home"><span><span data-en="Chawanakorn">ชวนากร</span> <span data-en="Nontarit">นนทฤทธิ์</span></span></a>
+<a class="brand nav-brand" href="#home"><img class="brand-mark" src="images/peemit-192.png" width="36" height="36" alt=""/><span><span data-en="Chawanakorn">ชวนากร</span> <span data-en="Nontarit">นนทฤทธิ์</span></span></a>
 <div class="nav-links" id="navigation">
 <a data-en="About" href="#about">เกี่ยวกับผม</a>
 <a data-en="Projects" href="#projects">ผลงาน</a>
@@ -67,9 +68,7 @@
 </div>
 </div>
 <figure class="portrait-wrap">
-<div class="portrait-mat">
 <div class="photo-frame"><img alt="ชวนากร นนทฤทธิ์ ในชุดครุย" class="profile-image" data-en-alt="Chawanakorn Nontarit in graduation attire" fetchpriority="high" height="1416" src="images/peem-graduation.jpg" width="1111"/></div>
-</div>
 <figcaption><svg aria-hidden="true" class="icon icon-education" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 3v5c4 3 8 3 12 0v-5m4-3v7"></path></svg><div><strong data-en="Computer Science">วิทยาการคอมพิวเตอร์</strong><span data-en="Suratthani Rajabhat University">มหาวิทยาลัยราชภัฏสุราษฎร์ธานี</span></div></figcaption>
 </figure>
 </div>
@@ -99,7 +98,16 @@
 <a href="#roblox">Roblox</a></nav>
 <div aria-labelledby="web-development-title" class="pj-group" id="web-development" role="region">
 <h3 class="pj-group-heading" data-en="Web Development" id="web-development-title">พัฒนาเว็บ</h3>
-<div class="pj-grid"><article class="pj-card"><a class="pj-media" href="#jurassic-thailand-details"><img alt="หน้าแรกของเว็บชุมชนพร้อมปุ่มเข้าเล่นและแผนที่" data-en-alt="Community home page with play and map controls" height="470" loading="lazy" src="images/projects/jurassic/community.webp" width="1200"/></a><div class="pj-card-body"><h4>JURASSIC THAILAND</h4><p class="pj-description" data-en="A community website for The Isle Evrima with server status, a map, a dinosaur vault, a shop, and quests.">เว็บไซต์ชุมชน The Isle Evrima สำหรับดูสถานะเกม เปิดแผนที่ และเข้าถึงคลังไดโนเสาร์ ร้านค้า และเควสต์</p><ul class="pj-tags"><li>Node.js</li><li>Express</li></ul><a class="case-link" href="#jurassic-thailand-details"><span data-en="View website details">ดูรายละเอียดเว็บไซต์</span></a></div></article>
+<div class="pj-grid">
+<article class="pj-card pj-featured">
+<a class="pj-media" aria-haspopup="dialog" data-project-dialog href="#jurassic-thailand-details"><img alt="หน้าแรกของเว็บชุมชนพร้อมปุ่มเข้าเล่นและแผนที่" data-en-alt="Community home page with play and map controls" height="470" loading="lazy" src="images/projects/jurassic/community.webp" width="1200"/></a>
+<div class="pj-card-body">
+<h4>JURASSIC THAILAND</h4>
+<p class="pj-description" data-en="A community website for The Isle Evrima with server status, a map, a dinosaur vault, a shop, and quests.">เว็บไซต์ชุมชน The Isle Evrima สำหรับดูสถานะเกม เปิดแผนที่ และเข้าถึงคลังไดโนเสาร์ ร้านค้า และเควสต์</p>
+<ul class="pj-tags"><li>Node.js</li><li>Express</li></ul>
+<a class="case-link" aria-haspopup="dialog" data-project-dialog href="#jurassic-thailand-details"><span data-en="View website details">ดูรายละเอียดเว็บไซต์</span></a>
+</div>
+</article>
 <article class="pj-card" id="shoe-store">
 <a class="pj-media" href="images/projects/online-shoe-store/21-7-2025_145330_127.0.0.1.jpeg"><img alt="แดชบอร์ดผู้ดูแลร้าน FOOTSTEP" data-en-alt="FOOTSTEP store administrator dashboard" decoding="async" height="449" loading="lazy" src="images/project-previews/footstep-admin.webp" width="800"/></a>
 <div class="pj-card-body">
@@ -476,7 +484,7 @@
 </section>
 </main>
 <footer class="site-footer"><div class="wrap footer-row">
-<a aria-label="PEEMIT" class="brand" href="#home"><span class="brand-word" lang="en">PEEM<span class="brand-stroke">/</span>IT</span></a>
+<a class="brand footer-brand" href="#home"><img class="brand-mark" src="images/peemit-192.png" width="36" height="36" alt=""/><span lang="en">PEEMIT</span></a>
 <small data-en="© 2026 Chawanakorn Nontarit">© 2026 ชวนากร นนทฤทธิ์</small>
 <a data-en="Back to top" href="#home">กลับด้านบน</a>
 </div></footer>

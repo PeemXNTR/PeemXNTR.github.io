@@ -1,59 +1,48 @@
 .portfolio-projects {
   width: 100%;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .pj-shell {
-  max-width: 1180px;
+  width: min(var(--wrap), calc(100% - 5rem));
   margin-inline: auto;
-  padding: clamp(3.75rem, 7vw, 6rem) clamp(1.25rem, 5vw, 3.5rem);
+  padding-block: clamp(3.25rem, 6vw, 6rem);
 }
 
 #projects-title {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.1rem, 5vw, 3.75rem);
-  line-height: 1.22;
-  letter-spacing: -.035em;
-  color: var(--ink);
+  margin-bottom: 1.25rem;
 }
 
 .pj-categories {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
+  gap: .25rem .65rem;
   margin-block-end: 1.5rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .pj-categories a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: .58rem .95rem;
-  border: 1px solid var(--line);
-  border-radius: 2rem;
-  background: var(--surface);
-  color: var(--ink);
+  padding: .5rem .7rem;
+  border-bottom: 2px solid transparent;
+  border-radius: .25rem .25rem 0 0;
+  color: var(--muted);
   font-size: .9rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
 }
 
-.pj-categories a:hover,
-.pj-categories a[aria-current="true"] {
-  border-color: #132943;
-  background: #132943;
-  color: #fff;
-}
+.pj-categories a:hover { background: var(--paper); color: var(--ink); }
 
-.pj-categories a[aria-current="true"]::before {
-  width: .45rem;
-  height: .45rem;
-  margin-inline-end: .5rem;
-  border-radius: 50%;
-  background: #ff9359;
-  content: "";
+.pj-categories a[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--control);
+  color: var(--accent);
 }
 
 .pj-group {
@@ -76,7 +65,7 @@
 
 .pj-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   gap: 1.15rem;
 }
 
@@ -87,7 +76,7 @@
   overflow: hidden;
   scroll-margin-top: 6rem;
   border: 1px solid var(--line);
-  border-radius: 1.15rem;
+  border-radius: .65rem;
   background: var(--surface);
 }
 
@@ -95,7 +84,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: #e7eaed;
+  background: var(--control);
 }
 
 .pj-media img {
@@ -123,6 +112,32 @@
   font-size: clamp(1.12rem, 1.8vw, 1.35rem);
   line-height: 1.45;
   letter-spacing: -.02em;
+}
+
+.pj-featured {
+  grid-column: 1 / -1;
+  background: var(--paper);
+}
+
+.pj-featured .pj-media { aspect-ratio: 120 / 47; }
+.pj-featured .pj-card-body h4 { font-size: clamp(1.35rem, 2.85vw, 2.35rem); }
+.pj-featured .pj-tags { margin-top: .2rem; }
+
+@media (min-width: 46rem) {
+  .pj-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+
+  .pj-featured .pj-media {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .pj-featured .pj-card-body {
+    justify-content: center;
+    padding: clamp(1.15rem, 3vw, 2.3rem);
+  }
 }
 
 .pj-description {
@@ -167,8 +182,9 @@
   align-items: center;
   justify-content: space-between;
   min-height: 44px;
-  padding-top: .6rem;
-  color: var(--ink);
+  margin-top: .3rem;
+  padding: .4rem 0;
+  color: var(--accent);
   font-weight: 700;
   cursor: pointer;
   list-style: none;
@@ -180,10 +196,16 @@
 
 .pj-details summary::after {
   content: "+";
-  color: var(--ink);
+  color: currentColor;
   font-size: 1.3rem;
   font-weight: 450;
   line-height: 1;
+}
+
+.pj-details summary:hover span,
+.case-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
 
 .pj-details[open] summary::after {
@@ -369,7 +391,18 @@ html.pj-dialog-open {
 }
 
 .pj-media[href="#jurassic-thailand-details"] img { object-position: left top; }
-.case-link { display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-decoration:underline; margin-top:.65rem; }
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+}
 .case-web h4 { margin-block:1.3rem .5rem; }
 .case-web img,.case-fold img { max-width:100%; width:auto; height:auto; margin-block:.8rem; border-radius:.4rem; }
 .case-web .jt-feature,.case-web .jt-guide { margin-block:1.3rem; }
@@ -412,7 +445,5 @@ html.pj-dialog-open {
   font-size: .92rem;
 }
 
-.portfolio-projects { background:var(--surface); }
-.pj-shell { width:min(var(--wrap),calc(100% - 5rem)); max-width:none; padding-inline:0; }
 @media(max-width:58rem){.pj-shell{width:calc(100% - 3rem)}}
 @media(max-width:45rem){.pj-shell{width:calc(100% - 2.25rem)}}

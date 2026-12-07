@@ -9,7 +9,11 @@ function setMenu(open) {
   navigation.classList.toggle('active', open);
   menu.setAttribute('aria-expanded', String(open));
 }
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+menu.addEventListener('click', (event) => {
+  const open = menu.getAttribute('aria-expanded') === 'false';
+  setMenu(open);
+  if (open && event.detail === 0) navigation.querySelector('a').focus();
+});
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.nav-content') || event.target.closest('#navigation a')) setMenu(false);
 });
@@ -24,7 +28,7 @@ matchMedia('(max-width: 45rem)').addEventListener('change', () => setMenu(false)
 function updateTheme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   themeButton.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#17283a' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
 }
 updateTheme(document.documentElement.dataset.theme === 'dark');
 themeButton.addEventListener('click', () => {

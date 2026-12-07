@@ -11,6 +11,7 @@
   const dialogContent = dialog.querySelector(".pj-dialog-content");
   const closeButton = dialog.querySelector(".pj-close");
   let activeDetails;
+  let activeTrigger;
 
   function selectGroup(group) {
     for (const item of groups) item.hidden = item !== group;
@@ -25,16 +26,15 @@
 
   function resetDialog() {
     if (!activeDetails) return;
-    const details = activeDetails;
-    details.append(dialogContent.firstElementChild);
+    activeDetails.append(dialogContent.firstElementChild);
+    const trigger = activeTrigger;
     activeDetails = null;
+    activeTrigger = null;
     document.documentElement.classList.remove("pj-dialog-open");
-    if (!details.closest(".pj-group").hidden) {
-      details.querySelector("summary").focus({ preventScroll: true });
-    }
+    if (trigger.getClientRects().length) trigger.focus({ preventScroll: true });
   }
 
-  function openDetails(details) {
+  function openDetails(details, trigger = details.querySelector("summary")) {
     if (typeof dialog.showModal !== "function") {
       details.open = true;
       return;
@@ -42,6 +42,7 @@
     if (activeDetails === details && dialog.open) return;
     if (activeDetails) resetDialog();
     activeDetails = details;
+    activeTrigger = trigger;
     dialogTitle.textContent = details.closest(".pj-card").querySelector("h4").textContent;
     dialogContent.append(details.querySelector(".pj-details-body"));
     if (!dialog.open) dialog.showModal();
@@ -81,6 +82,17 @@
       if (typeof dialog.showModal !== "function") return;
       event.preventDefault();
       openDetails(details);
+    });
+  }
+
+  for (const link of section.querySelectorAll("[data-project-dialog]")) {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (typeof dialog.showModal !== "function") return;
+      const details = document.getElementById(link.hash.slice(1));
+      if (!details?.matches(".pj-details")) return;
+      event.preventDefault();
+      openDetails(details, link);
     });
   }
 
