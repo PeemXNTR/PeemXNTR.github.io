@@ -378,8 +378,40 @@ html.pj-dialog-open {
 .case-fold summary { cursor:pointer; padding:.85rem 0; color:var(--ink); font-weight:700; }
 .case-fold dt { font-weight:700; } .case-fold dd { margin:0 0 1rem; }
 .case-fold .jt-samples a { text-decoration:underline; margin-right:.5rem; }
-.pj-gallery li > p { margin:.3rem 0 1rem; color:var(--muted); font-size:.92rem; }
-#roblox-details .pj-gallery a { height:auto; }
+.pj-gallery--described > ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.pj-gallery--described li {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+.pj-gallery--described li > a {
+  height: auto;
+  border: 0;
+  border-radius: .6rem .6rem 0 0;
+}
+
+.pj-gallery--described img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--control);
+}
+
+.pj-gallery--described a > span {
+  padding: .75rem .85rem .2rem;
+  font-weight: 700;
+}
+
+.pj-gallery--described li > p {
+  margin: 0;
+  padding: 0 .85rem .9rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
 .portfolio-projects { background:var(--surface); }
 .pj-shell { width:min(var(--wrap),calc(100% - 5rem)); max-width:none; padding-inline:0; }
 @media(max-width:58rem){.pj-shell{width:calc(100% - 3rem)}}

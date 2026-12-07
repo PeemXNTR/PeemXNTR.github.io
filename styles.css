@@ -50,6 +50,8 @@ html[lang="th"] :is(h1,h2,h3,h4) { letter-spacing: -.025em; }
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
 .nav-content { min-height: 4.5rem; display: flex; align-items: center; gap: 2.6rem; }
 .brand { display: inline-flex; align-items: center; }
+.nav-brand { min-height: 44px; font-size: clamp(.875rem, 1.65vw, 1.125rem); font-weight: 800; line-height: 1.25; }
+.nav-brand [data-en] { white-space: nowrap; }
 .brand-word { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -.08em; line-height: 1; font-size: 1.6rem; }
 .brand-stroke { display: inline-block; color: var(--accent); margin: 0 .09em; }
 .nav-links { margin-left: auto; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.75rem); }
